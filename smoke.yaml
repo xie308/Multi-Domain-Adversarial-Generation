@@ -1,0 +1,39 @@
+model:
+  image_size: 32
+  num_domains: 3
+  base_channels: 8
+  max_channels: 32
+  downsamples: 2
+  bottleneck_blocks: 2
+  style_dim: 8
+  latent_dim: 4
+  mapping_width: 32
+  heads: 4
+  window_size: 4
+  spectral_channels: 8
+  fft_scales: [1, 2]
+  frequency_bands: [0.15, 0.35]
+  use_swin: true
+  use_adalin: true
+  use_spectral: true
+data: {domains: [normal, broken, contamination], source_domain: normal}
+training:
+  steps: 2
+  batch_size: 2
+  lr: 0.0001
+  mapping_lr: 0.000001
+  betas: [0.0, 0.99]
+  weight_decay: 0.0001
+  lambda_style: 1.0
+  lambda_diversity: 1.0
+  lambda_cycle: 1.0
+  lambda_spectral: 0.3
+  diversity_sign: -1
+  gp_eta: 1.0
+  r1_weight: 1.0
+  lambda_classification: 0.0
+  ema_decay: 0.99
+  save_every: 1
+  log_every: 1
+  workers: 0
+  seed: 42

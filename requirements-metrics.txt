@@ -1,0 +1,5 @@
+-r requirements.txt
+torchvision>=0.19,<0.23
+torch-fidelity==0.3.0
+lpips==0.1.4
+scipy>=1.10,<2

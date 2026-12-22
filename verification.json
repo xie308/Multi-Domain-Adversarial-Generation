@@ -1,0 +1,44 @@
+{
+  "purpose": "Engineering checks only; not generation quality or detection accuracy",
+  "torch": "2.4.1+cu118",
+  "device": "cuda",
+  "numerical_tests": 4,
+  "training_steps": [
+    {
+      "d_loss": 0.001972978003323078,
+      "g_loss": 0.6396589279174805,
+      "d_adv": 0.0019716769456863403,
+      "gp": 5.523977506527444e-07,
+      "r1": 7.485191417799797e-07,
+      "domain_ce": 1.140418529510498,
+      "g_adv": 0.010893600061535835,
+      "style": 0.06966783106327057,
+      "diversity": 0.0012096395948901772,
+      "cycle": 0.5603042840957642,
+      "spectral": 9.529634553473443e-06
+    },
+    {
+      "d_loss": 0.001277123112231493,
+      "g_loss": 0.6279635429382324,
+      "d_adv": 0.0012759976089000702,
+      "gp": 4.2465660499146907e-07,
+      "r1": 7.008692932686245e-07,
+      "domain_ce": 1.1402380466461182,
+      "g_adv": 0.01102704368531704,
+      "style": 0.0677308738231659,
+      "diversity": 0.0008652220712974668,
+      "cycle": 0.5500680208206177,
+      "spectral": 9.635186870582402e-06
+    }
+  ],
+  "parameters": {
+    "G": 95569,
+    "E": 19032,
+    "M": 4120,
+    "D": 19401
+  },
+  "all_four_networks_receive_gradients": true,
+  "swin_adalin_spectral_gradients": true,
+  "checkpoint_roundtrip": true,
+  "ablation_builds": true
+}

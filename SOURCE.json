@@ -1,0 +1,8 @@
+{
+  "title": "Multi-Domain Adversarial Generation of Insulator Defect Images for Enhanced Object Detection",
+  "source_pdf": "Multi-Domain Adversarial Generation of Insulator Defect Images for Enhanced Object Detection.pdf",
+  "sha256": "40d8e5d26ceb0bf9122d2687ddb9802267b29f002fa2c65161650d781d2fea06",
+  "pdf_pages": 18,
+  "implementation": "Independent reconstruction from the supplied PDF; see METHOD_MAPPING.md",
+  "original_source_pdf_unchanged": true
+}

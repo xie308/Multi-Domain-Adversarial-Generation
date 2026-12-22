@@ -1,0 +1,42 @@
+model:
+  image_size: 256
+  num_domains: 3
+  # The manuscript does not give the following network widths/depths.
+  base_channels: 64
+  max_channels: 512
+  downsamples: 4
+  bottleneck_blocks: 4
+  style_dim: 64
+  latent_dim: 16
+  mapping_width: 512
+  heads: 8
+  window_size: 8
+  spectral_channels: 64
+  fft_scales: [1, 2, 4]
+  frequency_bands: [0.15, 0.35]
+  use_swin: true
+  use_adalin: true
+  use_spectral: true
+data:
+  domains: [normal, broken, contamination]
+  source_domain: normal  # set 'all' for conventional all-domain StarGAN training
+training:
+  steps: 50000
+  batch_size: 8
+  lr: 0.0001
+  mapping_lr: 0.000001
+  betas: [0.0, 0.99]  # StarGAN v2 convention; paper says 'standard' but omits numbers
+  weight_decay: 0.0001
+  lambda_style: 1.0
+  lambda_diversity: 1.0
+  lambda_cycle: 1.0
+  lambda_spectral: 0.3
+  diversity_sign: -1  # +1 reproduces printed Eq.10 but minimizes diversity
+  gp_eta: 1.0  # zero-centered INTERPOLATION gradient penalty, Eq.11; eta unspecified
+  r1_weight: 1.0  # REAL-image gradient penalty, Eq.16; weighting unspecified
+  lambda_classification: 0.0  # target-conditioned critics already select the domain
+  ema_decay: 0.999  # implementation choice
+  save_every: 1000
+  log_every: 20
+  workers: 0
+  seed: 42
