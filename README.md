@@ -44,10 +44,6 @@ python train.py --data D:/real_dataset/train --resume runs/mdgan/last.pt --out r
 
 默认采用论文给出的 50000 次更新、batch 8、Adam、G/E/D 学习率 1e-4、M 学习率 1e-6、weight decay 1e-4，风格/多样性/循环权重 1，频谱对齐权重 0.3。每次更新都包含 latent 和 reference 两种生成方式。为保证 FFT 与二阶梯度惩罚稳定，训练使用 FP32。
 
-网络层数/通道、Swin 窗口大小和 Adam betas 未在论文明确给出，这些是 YAML 中的可调重建值。默认配置未在本机进行长时间训练；显存不足可调小 batch。`configs/smoke.yaml` 是独立的小模型检查配置。
-
-`last.pt` 保存四个网络、EMA、四个优化器、配置和随机状态；恢复沿用检查点配置，`--steps` 可覆盖更新总数。数据加载游标未保存，恢复不保证逐样本重播。训练日志为 `train.jsonl`。
-
 ## 4. 生成缺陷图
 
 随机风格，每张源图生成 3 个变体：
@@ -64,7 +60,6 @@ python sample.py --checkpoint runs/mdgan/last.pt --source D:/normal/001.jpg --do
 
 导出 `images/` 和 `metadata.jsonl`，记录源图、目标类别及 `bounding_boxes_required`。参考风格固定时 `--count` 必须为 1。
 
-**不能直接继承源图的缺陷框**：正常源图没有新增缺陷的真实框，结构保持也不等于新缺陷的位置受到框条件控制。合成图应重新标注或经独立检测器辅助标注后人工复核，再加入检测训练集。
 
 ## 5. 质量评估、检测验证与消融
 
@@ -75,15 +70,3 @@ python evaluate_generation.py --real D:/real_dataset/test/broken --generated gen
 
 评估脚本调用 torch-fidelity 的 FID/KID/IS；首次可能下载标准权重。可用 `--lpips-pairs pairs.jsonl` 提供同一源图、同一目标域下不同风格的成对图像，计算条件 LPIPS。每行 `{"image_a":"a.png","image_b":"b.png"}`，路径相对清单。可选指标依赖未在本机安装，未执行真实质量评估。
 
-用人工核验框后的合成图做下游检测时，可运行 `detector.py` 中未修改的 YOLOv8s。对照仅真实训练集与真实+合成训练集，必须使用相同且独立的真实测试集：
-
-```bash
-python -m pip install -r requirements-detector.txt
-python detector.py train --data D:/real_only/data.yaml --weights D:/weights/yolov8s.pt --name real_only
-python detector.py train --data D:/real_plus_synthetic/data.yaml --weights D:/weights/yolov8s.pt --name augmented
-python detector.py val --data D:/real_only/data.yaml --weights runs/augmented/weights/best.pt --split test
-```
-
-检测器训练预算在论文中未完整给出，脚本的 640/200 epochs/batch16 是显式工程默认，需固定后再比较。主生成算法不依赖此可选检测器。
-
-消融时在配置副本关闭 `use_swin`、`use_adalin`、`use_spectral`。最后一个开关也使频谱对齐项自然为 0。重新训练各变体，不以训练后临时关模块代替消融。
